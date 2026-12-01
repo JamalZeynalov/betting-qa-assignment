@@ -1,0 +1,13 @@
+.venv/
+.env
+allure-results/
+allure-report/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.DS_Store
+swagger-coverage-output/
+swagger-coverage-report*.html
+swagger-coverage-results.json
+swagger-doc-*.json

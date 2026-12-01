@@ -1,0 +1,4 @@
+line-length = 100
+
+[lint]
+ignore = ["F811"] # ignore 'Redefinition of unused' of indirectly used fixtures
