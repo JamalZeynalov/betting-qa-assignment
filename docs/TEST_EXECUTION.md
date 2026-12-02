@@ -49,7 +49,7 @@ Notes:
 | [BUG-14](#bug-14) | Odds filter accepts an invalid range without feedback | Low | — |
 | [BUG-15](#bug-15) | Odds filter excludes the boundary values | Low | — |
 | [BUG-16](#bug-16) | Match counter is not updated after filtering | Low | — |
-| [BUG-17](#bug-17) | Reset balance response differs from the actual balance | Low | — |
+| [BUG-17](#bug-17) | Reset balance sets €120.00 instead of the initial €125.50 | Low | — |
 | [BUG-18](#bug-18) | Place bet response returns currency "USD" | Low | — |
 | [BUG-19](#bug-19) | Bet slip does not show the available balance while a selection is active | Low | — |
 
@@ -507,7 +507,7 @@ A JSON array (`[]`) and an empty body are handled correctly: `400 invalid_reques
 
 <a id="bug-17"></a>
 
-### BUG-17 — Reset balance response differs from the actual balance
+### BUG-17 — Reset balance sets €120.00 instead of the initial €125.50
 
 - **Severity:** Low
 
@@ -518,16 +518,20 @@ A JSON array (`[]`) and an empty body are handled correctly: `400 invalid_reques
    curl -s "https://qae-assignment-tau.vercel.app/api/balance" -H "x-user-id: <user-id>"
    ```
 
-**Expected Result:** the response body and the persisted balance are the same.
+**Expected Result:** the balance is reset to the initial €125.50, and the response body and the persisted balance are the same.
 
 **Actual Result:**
 ```json
 {"message": "Balance reset successfully", "balance": 125.5, "currency": "EUR"}
 {"balance": 120, "currency": "EUR"}
 ```
-Reproduced 3 times. Found while preparing test data.
+The response reports the initial value, but the persisted balance is €120.00: `GET /api/balance`,
+the header in the UI and the next bets all use 120. Reproduced on every reset. Found while preparing test data.
+Swagger describes this response as "response payload may differ from persisted balance",
+which contradicts the spec ("Response body and persisted state must be consistent after reset").
 
-**Business Impact:** Tests start from a wrong balance and may give false results.
+**Business Impact:** After a reset the user has €5.50 less than the initial balance,
+and tests that trust the response start from a wrong balance.
 
 **Evidence:** API responses above.
 

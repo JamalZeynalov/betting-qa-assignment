@@ -24,11 +24,6 @@ from steps.ui.place_bet_verification_steps import (
 @application("Sports Betting Web")
 @allure.feature("Single Bet Placement")
 @automated_by("Jamal Zeinalov")
-@allure.description(
-    "Why automated: the core revenue journey and the only flow that crosses odds selection, "
-    "the bet slip, bet placement, the receipt and the balance. One E2E test on the UI level; "
-    "business rules are covered on the API level."
-)
 def test_user_places_single_bet_on_upcoming_match(
     betting_app,
     default_user,
@@ -36,6 +31,10 @@ def test_user_places_single_bet_on_upcoming_match(
     random_selection,
     random_stake,
 ):
+    """Why automated: the core revenue journey and the only flow that crosses odds selection,
+    the bet slip, bet placement, the receipt and the balance. One E2E test on the UI level;
+    business rules are covered on the API level.
+    """
     given_user_is_logged_in_to_app(betting_app, default_user)
     match_card = given_first_upcoming_match_card(betting_app)
 

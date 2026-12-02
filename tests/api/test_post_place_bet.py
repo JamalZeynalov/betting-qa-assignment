@@ -53,12 +53,6 @@ from utils.constants.betting import Selection
         ),
     ],
 )
-@allure.description(
-    "Why automated: stake validation is a money rule that must hold on the backend. "
-    "The UI blocks these values, so only an API test can prove the backend rejects them "
-    "when the UI is bypassed. The balance is reset before each case, so a rejected bet "
-    "is checked against a known balance and does not depend on other tests."
-)
 def test_user_tries_to_place_bet_with_not_allowed_stake(
     betting_api,
     default_user,
@@ -68,6 +62,11 @@ def test_user_tries_to_place_bet_with_not_allowed_stake(
     expected_error,
     expected_message,
 ):
+    """Why automated: stake validation is a money rule that must hold on the backend.
+    The UI blocks these values, so only an API test can prove the backend rejects them
+    when the UI is bypassed. The balance is reset before each case, so a rejected bet
+    is checked against a known balance and does not depend on other tests.
+    """
     given_user_is_authenticated_for_betting_api(betting_api, default_user)
     initial_balance = given_user_current_balance(betting_api)
     match = given_first_upcoming_match(matches)
