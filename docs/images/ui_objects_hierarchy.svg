@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370" role="img" aria-label="UI objects hierarchy: application, page, block, then HTML element and simple custom element" font-family="Helvetica, Arial, sans-serif">
+  <title>UI objects hierarchy</title>
+  <rect x="0" y="0" width="720" height="370" rx="14" fill="#2a2f3f"/>
+
+  <rect x="40" y="30" width="170" height="64" rx="14" fill="#d9d9d9"/>
+  <text x="125" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">Application</text>
+  <text x="125" y="78" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#444">BaseApp</text>
+
+  <rect x="130" y="110" width="170" height="64" rx="14" fill="#d9d9d9"/>
+  <text x="215" y="138" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">Page</text>
+  <text x="215" y="158" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#444">BasePage</text>
+
+  <rect x="220" y="190" width="170" height="64" rx="14" fill="#d9d9d9"/>
+  <text x="305" y="218" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">Block</text>
+  <text x="305" y="238" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#444">BaseBlock</text>
+
+  <rect x="310" y="270" width="170" height="64" rx="14" fill="#d9d9d9"/>
+  <text x="395" y="298" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">Html Element</text>
+  <text x="395" y="318" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#444">HtmlElement</text>
+
+  <rect x="490" y="270" width="190" height="64" rx="14" fill="#d9d9d9"/>
+  <text x="585" y="292" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Custom Element</text>
+  <text x="585" y="309" text-anchor="middle" font-size="14" fill="#111">(simple)</text>
+  <text x="585" y="326" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#444">TextField</text>
+</svg>

@@ -23,6 +23,7 @@ so clone or download the repository and open them in a browser. Nothing has to r
 - [Framework](#framework)
   - [Project structure](#project-structure)
   - [Layering](#layering)
+  - [UI objects hierarchy](#ui-objects-hierarchy)
   - [Fixtures](#fixtures)
   - [Users and authentication](#users-and-authentication)
   - [Tests that spend money and parallel runs](#tests-that-spend-money-and-parallel-runs)
@@ -116,6 +117,10 @@ There is one application under test, so `steps/` and `tests/` have no per-applic
   without it (e.g. the receipt is displayed); all the other checks are soft.
 - API calls go through `BettingAPI`: `api.safe` checks the status and returns the parsed body for positive steps,
   `api.raw` returns the raw response for negative steps.
+
+### UI objects hierarchy
+![UI objects hierarchy: application, page, block, then HTML element and simple custom element](docs/images/ui_objects_hierarchy.svg)
+
 - Only the application class creates pages; blocks and elements are properties of pages and blocks.
 - Locators are XPath on the element's tag and `id` (the app has no `data-testid`). They live in the most specific
   page or block: inline when used once, a `_<name>_locator` attribute when reused in the class,
