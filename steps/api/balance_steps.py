@@ -1,13 +1,21 @@
 from qa_core.api.applications import BettingAPI
 from qa_core.api_models.betting.balance import BalanceResponse
 from qa_core.api_models.common import to_model
-from qa_core.reporting.allure_annotations import decor_when
-from qa_core.reporting.allure_helpers import attach_json_to_allure
+from qa_core.helpers.ui.string_converters import format_money
+from qa_core.reporting.allure_annotations import decor_given, empty_step
 
 
-@decor_when("User gets the balance")
-def when_user_gets_balance(api: BettingAPI) -> BalanceResponse:
-    response = api.safe.balance.get_balance()
-    attach_json_to_allure(response, "balance_response")
+@decor_given("User current balance is retrieved")
+def given_user_current_balance(api: BettingAPI) -> BalanceResponse:
+    """Get the balance of the authenticated user before the test actions.
 
-    return to_model(BalanceResponse, response)
+    Args:
+        api: Betting API client with an authenticated user.
+
+    Returns:
+        Current balance of the user.
+    """
+    balance = to_model(BalanceResponse, api.safe.balance.get_balance())
+    empty_step(f"Current balance: {format_money(balance.balance)}")
+
+    return balance

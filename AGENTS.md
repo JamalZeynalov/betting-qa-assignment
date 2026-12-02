@@ -22,14 +22,18 @@ Stack: Python 3.11+, Selenium WebDriver, pytest, `requests`, Allure, pytest-chec
    Step titles use positional placeholders only: `"{1.homeTeam}"`, never `"{match}"`.
    Arguments used in a title are passed positionally.
 3. Assertions live in then steps only. Soft checks: `@check.check_func` above `@decor_then`.
-   Fail-fast checks (status code first) have no `check_func`.
+   One hard check (no `check_func`) comes first when the next checks make no sense without it
+   (e.g. the "Bet is not placed" step before the checks of a rejected bet,
+   the receipt modal being displayed before the receipt checks).
+   All the other checks of the result are soft, so one run reports every problem.
 4. Pages are created only in the application class (`ui/applications/betting.py`) and reached through the `betting_app` fixture.
 5. Steps work with pages and blocks, never with raw `find_element` calls. Never touch `driver` in steps.
 6. Locators are XPath, built on the element's real tag and its `id` (the app has no `data-testid`).
    Store them by reuse: used once → raw value in the method; 2+ times in one class →
    protected class attribute `_<name>_locator`; 2+ classes in one file → `_<NAME>_LOCATOR`;
    several files → constant. Put each locator in the most specific block.
-   In a block, `//...` is appended to the block XPath, `./...` is relative to the block element.
+   In a block, `//...`, `./...` and `.//...` are appended to the full XPath of the block
+   and searched from the page root (no stale elements after a re-render).
 7. API calls go through `BettingAPI` only (`api.safe` for positive steps, `api.raw` for negative ones).
    Never call `requests` in steps or tests. Authenticate with `api.authenticate_user(user)` in a given step.
 8. API models are `@dataclass` classes inheriting `BaseDataclass`, with camelCase fields as in the JSON.

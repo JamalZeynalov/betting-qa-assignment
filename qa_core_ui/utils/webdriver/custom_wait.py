@@ -67,7 +67,12 @@ class CustomWait:
         try:
             self._wait(timeout).until(text_is_equal)
         except TimeoutException as e:
-            actual_text = self.driver.find_element(By.XPATH, xpath).text.strip()
+            try:
+                actual_text = self.driver.find_element(By.XPATH, xpath).text.strip()
+            except (NoSuchElementException, StaleElementReferenceException) as error:
+                raise AssertionError(
+                    f"Element is not found after {timeout} seconds. Locator:\n{xpath}"
+                ) from error
             raise AssertionError(
                 f"Element text '{actual_text}' is not equal to '{text}' "
                 f"after {timeout} seconds. Locator:\n{xpath}"

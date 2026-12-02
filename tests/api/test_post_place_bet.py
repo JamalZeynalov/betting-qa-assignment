@@ -4,7 +4,7 @@ import pytest
 from qa_core.api.resources import BETTING_API_RESOURCES
 from qa_core.reporting.allure_annotations import application, automated_by, endpoint
 from steps.api.auth_steps import given_user_is_authenticated_for_betting_api
-from steps.api.balance_steps import when_user_gets_balance
+from steps.api.balance_steps import given_user_current_balance
 from steps.api.balance_verification_steps import then_user_balance_is_unchanged
 from steps.api.common_verification_steps import (
     then_api_response_error_node_has_expected_message,
@@ -13,6 +13,7 @@ from steps.api.common_verification_steps import (
 )
 from steps.api.matches_steps import given_first_upcoming_match
 from steps.api.place_bet_steps import when_user_tries_to_place_bet
+from steps.api.place_bet_verification_steps import then_bet_is_not_placed
 from utils.constants.betting import Selection
 
 
@@ -68,12 +69,13 @@ def test_user_tries_to_place_bet_with_not_allowed_stake(
     expected_message,
 ):
     given_user_is_authenticated_for_betting_api(betting_api, default_user)
+    initial_balance = given_user_current_balance(betting_api)
     match = given_first_upcoming_match(matches)
 
     response = when_user_tries_to_place_bet(betting_api, match, Selection.HOME, stake)
-    balance = when_user_gets_balance(betting_api)
 
+    then_bet_is_not_placed(response)
     then_api_response_has_status_code(response, 422)
     then_api_response_error_node_has_expected_message(response, expected_error)
     then_api_response_has_expected_error_message(response, expected_message)
-    then_user_balance_is_unchanged(balance, default_user_balance_reset)
+    then_user_balance_is_unchanged(betting_api, initial_balance)

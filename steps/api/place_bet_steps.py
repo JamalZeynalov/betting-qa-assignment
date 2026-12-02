@@ -21,5 +21,7 @@ def when_user_tries_to_place_bet(
         matchId=match.id, selection=selection.value, stake=stake
     )
     attach_json_to_allure(bet_request, "place_bet_request")
+    response = api.raw.bets.place_bet(bet_request)
+    attach_json_to_allure(response.text, "place_bet_response")
 
-    return api.raw.bets.place_bet(bet_request)
+    return response

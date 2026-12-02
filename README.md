@@ -67,7 +67,8 @@ steps/                               tests/
 │   ├── balance_verification_steps.py    └── test_place_bet.py
 │   ├── common_verification_steps.py
 │   ├── matches_steps.py
-│   └── place_bet_steps.py
+│   ├── place_bet_steps.py
+│   └── place_bet_verification_steps.py
 └── ui/
     ├── auth_steps.py
     ├── place_bet_steps.py

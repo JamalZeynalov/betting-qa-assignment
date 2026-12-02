@@ -1,31 +1,24 @@
 from json import JSONDecodeError
 
+import pytest_check as check
 from hamcrest import assert_that, equal_to
 from requests import Response
 
 from qa_core.reporting.allure_annotations import decor_then
-from qa_core.reporting.allure_helpers import (
-    attach_json_to_allure,
-    attach_text_to_allure,
-)
 
 
 def _get_response_body(response: Response) -> dict:
     try:
         return response.json()
     except JSONDecodeError as decode_error:
-        raise ValueError(
+        raise AssertionError(
             f"Cannot extract JSON from API response: {response.content}"
         ) from decode_error
 
 
+@check.check_func
 @decor_then("API response has status code '{1}'")
 def then_api_response_has_status_code(response: Response, expected_code: int):
-    try:
-        attach_json_to_allure(response.json(), "actual_response")
-    except JSONDecodeError:
-        attach_text_to_allure(response.text, "actual_response_text")
-
     assert_that(
         response.status_code,
         equal_to(expected_code),
@@ -33,6 +26,7 @@ def then_api_response_has_status_code(response: Response, expected_code: int):
     )
 
 
+@check.check_func
 @decor_then("API Response 'error' node has message: '{1}'")
 def then_api_response_error_node_has_expected_message(
     response: Response, expected_message: str
@@ -55,6 +49,7 @@ def then_api_response_error_node_has_expected_message(
     )
 
 
+@check.check_func
 @decor_then("API Response has error message: '{1}'")
 def then_api_response_has_expected_error_message(
     response: Response, expected_message: str
