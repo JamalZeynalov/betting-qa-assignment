@@ -2,7 +2,7 @@ from typing import Union
 
 from qa_core.reporting.allure_annotations import decor_given, decor_when, empty_step
 from ui.applications.betting import Betting
-from ui.blocks.betting.match_card_block import MatchCardBlock
+from ui.blocks.match_card_block import MatchCardBlock
 from utils.constants.betting import ODDS_BUTTON_LABELS, Selection
 
 

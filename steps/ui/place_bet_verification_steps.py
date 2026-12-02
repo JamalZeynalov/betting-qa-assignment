@@ -9,7 +9,7 @@ from qa_core.api_models.betting.balance import BalanceResponse
 from qa_core.helpers.ui.string_converters import format_money
 from qa_core.reporting.allure_annotations import decor_then
 from ui.applications.betting import Betting
-from ui.blocks.betting.match_card_block import MatchCardBlock
+from ui.blocks.match_card_block import MatchCardBlock
 
 
 def _get_recent_placement_labels(minutes: int) -> List[str]:

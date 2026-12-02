@@ -1,10 +1,10 @@
 from qa_core.users import UserCredentials
 from qa_core_ui.constants.timeouts import LONG_TIMEOUT, SHORT_TIMEOUT
 from qa_core_ui.ui.base.page import BasePage
-from ui.blocks.betting.bet_receipt_modal_block import BetReceiptModalBlock
-from ui.blocks.betting.bet_slip_block import BetSlipBlock
-from ui.blocks.betting.header_block import HeaderBlock
-from ui.blocks.betting.match_card_block import MatchCardBlock
+from ui.blocks.bet_receipt_modal_block import BetReceiptModalBlock
+from ui.blocks.bet_slip_block import BetSlipBlock
+from ui.blocks.header_block import HeaderBlock
+from ui.blocks.match_card_block import MatchCardBlock
 
 
 class MainPage(BasePage):

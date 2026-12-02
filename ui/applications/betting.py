@@ -2,7 +2,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 from qa_core.environment import Environment
 from qa_core_ui.ui.base.app import BaseApp
-from ui.pages.betting.main_page import MainPage
+from ui.pages.main_page import MainPage
 
 
 class Betting(BaseApp):
