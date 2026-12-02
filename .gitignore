@@ -12,6 +12,3 @@ swagger-coverage-output/
 /swagger-coverage-report*.html
 swagger-coverage-results.json
 swagger-doc-*.json
-
-# Agent hook state (per-conversation changed-file tracking)
-.agents/hooks/state/

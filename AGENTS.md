@@ -40,6 +40,7 @@ Stack: Python 3.11+, Selenium WebDriver, pytest, `requests`, Allure, pytest-chec
    Parse responses with `to_model(Model, data)` (strict).
 9. All imports at the top of the module, absolute, from the defining module. `__init__.py` files stay empty.
 10. Never hardcode the user id or other secrets. They come from `.env`.
+11. Tests fail on real defects of the build; they are never marked as known bugs (no `xfail` or skip for a known bug).
 
 ## Test data and money
 - Nothing is assumed to be stable: read the balance with `GET /api/balance` before comparing it.
