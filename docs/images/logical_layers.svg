@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-label="Test logical layers: fixtures and test data go only to the test; steps, pages, API and utils get no test data directly" font-family="Helvetica, Arial, sans-serif">
+  <title>Test logical layers</title>
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5ad15a"/>
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e6e6e6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="600" rx="14" fill="#2a2f3f"/>
+
+  <!-- Layer 1: test -->
+  <rect x="30" y="30" width="420" height="110" rx="12" fill="none" stroke="#3d7ee8" stroke-width="1.5"/>
+  <rect x="60" y="55" width="160" height="60" rx="14" fill="#d9d9d9"/>
+  <text x="140" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">Test</text>
+  <text x="45" y="130" font-size="12" font-family="Menlo, Consolas, monospace" fill="#8fb4f5">tests/</text>
+
+  <!-- Layer 2: business steps -->
+  <rect x="110" y="160" width="340" height="190" rx="12" fill="none" stroke="#3d7ee8" stroke-width="1.5"/>
+  <rect x="135" y="180" width="170" height="52" rx="12" fill="#d9d9d9"/>
+  <text x="220" y="203" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Business Step</text>
+  <text x="220" y="221" text-anchor="middle" font-size="11" fill="#333">given / when / then</text>
+  <rect x="260" y="245" width="165" height="44" rx="12" fill="#d9d9d9"/>
+  <text x="342.5" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Business Step</text>
+  <rect x="260" y="297" width="165" height="44" rx="12" fill="#d9d9d9"/>
+  <text x="342.5" y="324" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Function</text>
+  <text x="125" y="340" font-size="12" font-family="Menlo, Consolas, monospace" fill="#8fb4f5">steps/</text>
+
+  <!-- Layer 3: pages, API, utils -->
+  <rect x="110" y="370" width="340" height="200" rx="12" fill="none" stroke="#3d7ee8" stroke-width="1.5"/>
+  <rect x="260" y="392" width="165" height="46" rx="12" fill="#d9d9d9"/>
+  <text x="342.5" y="420" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Page / Block</text>
+  <rect x="260" y="448" width="165" height="46" rx="12" fill="#d9d9d9"/>
+  <text x="342.5" y="476" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">API</text>
+  <rect x="260" y="504" width="165" height="46" rx="12" fill="#d9d9d9"/>
+  <text x="342.5" y="532" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Util</text>
+  <text x="125" y="545" font-size="12" font-family="Menlo, Consolas, monospace" fill="#8fb4f5">ui/</text>
+  <text x="125" y="560" font-size="12" font-family="Menlo, Consolas, monospace" fill="#8fb4f5">qa_core/ utils/</text>
+
+  <!-- Fixtures -->
+  <rect x="690" y="30" width="280" height="150" rx="12" fill="none" stroke="#3d7ee8" stroke-width="1.5"/>
+  <text x="830" y="62" text-anchor="middle" font-size="20" fill="#4a8df0">Fixtures</text>
+  <rect x="705" y="78" width="120" height="40" rx="6" fill="#d9d9d9"/>
+  <text x="765" y="103" text-anchor="middle" font-size="14" fill="#111">Application</text>
+  <rect x="835" y="78" width="120" height="40" rx="6" fill="#d9d9d9"/>
+  <text x="895" y="103" text-anchor="middle" font-size="14" fill="#111">API</text>
+  <rect x="705" y="126" width="120" height="40" rx="6" fill="#d9d9d9"/>
+  <text x="765" y="151" text-anchor="middle" font-size="14" fill="#111">User</text>
+  <rect x="835" y="126" width="120" height="40" rx="6" fill="#d9d9d9"/>
+  <text x="895" y="151" text-anchor="middle" font-size="14" fill="#111">Balance reset</text>
+
+  <!-- Test data -->
+  <rect x="690" y="215" width="280" height="290" rx="12" fill="none" stroke="#3d7ee8" stroke-width="1.5"/>
+  <text x="830" y="250" text-anchor="middle" font-size="20" fill="#4a8df0">Test Data</text>
+  <rect x="705" y="290" width="120" height="44" rx="6" fill="#d9d9d9"/>
+  <text x="765" y="317" text-anchor="middle" font-size="14" fill="#111">Stake</text>
+  <rect x="835" y="290" width="120" height="44" rx="6" fill="#d9d9d9"/>
+  <text x="895" y="317" text-anchor="middle" font-size="14" fill="#111">Selection</text>
+  <rect x="705" y="342" width="120" height="44" rx="6" fill="#d9d9d9"/>
+  <text x="765" y="369" text-anchor="middle" font-size="14" fill="#111">Match</text>
+  <rect x="835" y="342" width="120" height="44" rx="6" fill="#d9d9d9"/>
+  <text x="895" y="369" text-anchor="middle" font-size="14" fill="#111">Expected error</text>
+
+  <!-- Fixtures and test data go to the test -->
+  <line x1="690" y1="82" x2="224" y2="82" stroke="#5ad15a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <polyline points="690,235 650,235 650,96 224,96" fill="none" stroke="#5ad15a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="555" y="72" text-anchor="middle" font-size="12" fill="#5ad15a">passed to the test</text>
+
+  <!-- Test data never goes to steps, pages, API or utils directly -->
+  <line x1="690" y1="300" x2="454" y2="300" stroke="#e6e6e6" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#arrow-white)"/>
+  <line x1="560" y1="290" x2="580" y2="310" stroke="#e0443a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="580" y1="290" x2="560" y2="310" stroke="#e0443a" stroke-width="5" stroke-linecap="round"/>
+  <text x="570" y="330" text-anchor="middle" font-size="12" fill="#f08a82">no test data in steps</text>
+
+  <line x1="690" y1="460" x2="454" y2="460" stroke="#e6e6e6" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#arrow-white)"/>
+  <line x1="560" y1="450" x2="580" y2="470" stroke="#e0443a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="580" y1="450" x2="560" y2="470" stroke="#e0443a" stroke-width="5" stroke-linecap="round"/>
+  <text x="570" y="490" text-anchor="middle" font-size="12" fill="#f08a82">no test data in pages, API, utils</text>
+</svg>

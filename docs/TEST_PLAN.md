@@ -14,8 +14,8 @@ Single bet placement on football matches, stake and balance rules, bet receipt, 
 
 ### Out of scope
 - Excluded by the spec: live betting, multi-bets, other sports, mobile UX.
-- Consciously omitted from this plan: stake precision, user context validation (`x-user-id`),
-  unknown match / invalid selection, selection replacement, error modal, filters, currency label.
+- Consciously omitted from this plan: user context validation (`x-user-id`), unknown match / invalid selection,
+  selection replacement, error modal, filters, currency label.
 
 ## Scenarios
 
