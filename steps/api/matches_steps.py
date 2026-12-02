@@ -5,7 +5,7 @@ from qa_core.api_models.betting.matches import MatchResponse
 from qa_core.reporting.allure_annotations import decor_given, empty_step
 
 
-@decor_given("User picks the first upcoming match from the catalog")
+@decor_given("First upcoming Match is selected from the catalog")
 def given_first_upcoming_match(matches: List[MatchResponse]) -> MatchResponse:
     """Pick a match with a kickoff date after today.
 

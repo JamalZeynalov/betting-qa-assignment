@@ -3,43 +3,44 @@ import pytest
 
 from qa_core.api.resources import BETTING_API_RESOURCES
 from qa_core.reporting.allure_annotations import application, automated_by, endpoint
-from steps.api.auth_steps import given_user_is_authenticated_to_betting_api
-from steps.api.matches_steps import given_first_upcoming_match
-from steps.api.place_bet_steps import when_user_places_bet_via_api
-from steps.api.place_bet_verification_steps import (
-    then_bet_is_rejected_with_validation_error,
-    then_user_balance_is_unchanged,
+from steps.api.auth_steps import given_user_is_authenticated_for_betting_api
+from steps.api.balance_steps import when_user_gets_balance
+from steps.api.balance_verification_steps import then_user_balance_is_unchanged
+from steps.api.common_verification_steps import (
+    then_api_response_error_node_has_expected_message,
+    then_api_response_has_status_code,
 )
+from steps.api.matches_steps import given_first_upcoming_match
+from steps.api.place_bet_steps import when_user_tries_to_place_bet
 from utils.constants.betting import Selection
 
 
 @pytest.mark.negative
 @pytest.mark.api
 @pytest.mark.xdist_group("spending")
-@allure.title("Place Bet API Rejects Stakes That Are Not Allowed")
+@allure.title("User tries to place a Bet with a not allowed Stake")
 @allure.epic("Betting")
 @application("Sports Betting API")
 @allure.feature("Single Bet Placement")
 @endpoint(BETTING_API_RESOURCES.place_bet)
 @automated_by("Jamal Zeinalov")
+@pytest.mark.parametrize(
+    "stake,expected_error",
+    [
+        pytest.param(-10, "invalid_stake_min", id="negative"),
+        pytest.param(0, "invalid_stake_min", id="zero"),
+        pytest.param(0.99, "invalid_stake_min", id="below_minimum"),
+        pytest.param(100.01, "invalid_stake_max", id="above_maximum"),
+        pytest.param(1.001, "invalid_stake_precision", id="too_many_decimals"),
+    ],
+)
 @allure.description(
     "Why automated: stake validation is a money rule that must hold on the backend. "
     "The UI blocks these values, so only an API test can prove the backend rejects them "
     "when the UI is bypassed. The balance is reset before each case, so a rejected bet "
     "is checked against a known balance and does not depend on other tests."
 )
-@pytest.mark.parametrize(
-    "stake,expected_error",
-    [
-        (-10, "invalid_stake_min"),
-        (0, "invalid_stake_min"),
-        (0.99, "invalid_stake_min"),
-        (100.01, "invalid_stake_max"),
-        (1.001, "invalid_stake_precision"),
-    ],
-    ids=["negative", "zero", "below_minimum", "above_maximum", "too_many_decimals"],
-)
-def test_place_bet_rejects_not_allowed_stake(
+def test_user_tries_to_place_bet_with_not_allowed_stake(
     betting_api,
     default_user,
     default_user_balance_reset,
@@ -47,12 +48,12 @@ def test_place_bet_rejects_not_allowed_stake(
     stake,
     expected_error,
 ):
-    given_user_is_authenticated_to_betting_api(betting_api, default_user)
-
+    given_user_is_authenticated_for_betting_api(betting_api, default_user)
     match = given_first_upcoming_match(matches)
 
-    response = when_user_places_bet_via_api(betting_api, match, Selection.HOME, stake)
+    response = when_user_tries_to_place_bet(betting_api, match, Selection.HOME, stake)
+    balance = when_user_gets_balance(betting_api)
 
-    then_bet_is_rejected_with_validation_error(response, expected_error)
-
-    then_user_balance_is_unchanged(betting_api, default_user_balance_reset)
+    then_api_response_has_status_code(response, 422)
+    then_api_response_error_node_has_expected_message(response, expected_error)
+    then_user_balance_is_unchanged(balance, default_user_balance_reset)

@@ -4,8 +4,6 @@ from swagger_coverage_py.reporter import CoverageReporter
 
 from qa_core.environment import Environment
 
-BETTING_API_SWAGGER_JSON_PATH = "/api/docs?format=json"
-
 
 def setup_api_coverage_reports(env: Environment) -> dict:
     """Create required reporters and directories
@@ -15,7 +13,7 @@ def setup_api_coverage_reports(env: Environment) -> dict:
     betting_api_reporter.cleanup_input_files()
 
     try:
-        betting_api_reporter.setup(path_to_swagger_json=BETTING_API_SWAGGER_JSON_PATH)
+        betting_api_reporter.setup(path_to_swagger_json="/api/docs?format=json")
     except Exception:
         betting_api_reporter = None
         logger.info("Cannot setup Betting API Coverage Report")

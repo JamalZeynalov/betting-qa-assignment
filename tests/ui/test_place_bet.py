@@ -2,19 +2,17 @@ import allure
 import pytest
 
 from qa_core.reporting.allure_annotations import application, automated_by
-from steps.api.auth_steps import given_user_is_authenticated_to_betting_api
 from steps.api.matches_steps import given_first_upcoming_match
-from steps.ui.auth_steps import given_user_is_authenticated_to_betting_platform
+from steps.ui.auth_steps import given_user_is_logged_in_to_app
 from steps.ui.place_bet_steps import (
-    when_user_enters_stake,
+    when_user_enters_stake_in_bet_slip,
     when_user_places_bet,
-    when_user_selects_highest_odds_of_match,
+    when_user_selects_odds_of_match,
 )
 from steps.ui.place_bet_verification_steps import (
-    then_bet_is_placed_successfully,
+    then_bet_receipt_matches_placed_bet,
+    then_header_balance_is_reduced_by_stake,
 )
-
-STAKE = 1.00
 
 
 @pytest.mark.positive
@@ -32,20 +30,23 @@ STAKE = 1.00
     "business rules are covered on the API level."
 )
 def test_user_places_single_bet_on_upcoming_match(
-    betting_app, betting_api, default_user, default_user_balance_reset, matches
+    betting_app,
+    default_user,
+    default_user_balance_reset,
+    matches,
+    random_selection,
+    random_stake,
 ):
-    given_user_is_authenticated_to_betting_api(betting_api, default_user)
-
     match = given_first_upcoming_match(matches)
+    given_user_is_logged_in_to_app(betting_app, default_user)
 
-    given_user_is_authenticated_to_betting_platform(betting_app, default_user)
-
-    selection = when_user_selects_highest_odds_of_match(betting_app, match)
-
-    when_user_enters_stake(betting_app, STAKE)
-
+    odds = when_user_selects_odds_of_match(betting_app, match, random_selection)
+    when_user_enters_stake_in_bet_slip(betting_app, random_stake)
     when_user_places_bet(betting_app)
 
-    then_bet_is_placed_successfully(
-        betting_app, betting_api, match, selection, STAKE, default_user_balance_reset
+    then_bet_receipt_matches_placed_bet(
+        betting_app, match, stake=random_stake, odds=odds
+    )
+    then_header_balance_is_reduced_by_stake(
+        betting_app, default_user_balance_reset, random_stake
     )

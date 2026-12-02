@@ -1,11 +1,13 @@
 import allure
 import pytest
+from loguru import logger
+from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.remote.webdriver import WebDriver
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    # pylint: disable=unused-argument,broad-except
+    # pylint: disable=unused-argument
     """Add attachments to Allure report for unsuccessful UI test"""
 
     # Add test layer label to all tests
@@ -34,5 +36,5 @@ def pytest_runtest_makereport(item, call):
                 body=browser.current_url,
                 attachment_type=allure.attachment_type.TEXT,
             )
-        except Exception:
-            pass
+        except WebDriverException as error:
+            logger.warning(f"Failed to attach browser state to Allure: {error}")

@@ -1,9 +1,6 @@
-from selenium.webdriver import ActionChains
 from selenium.webdriver.remote.webelement import WebElement
 
 from qa_core_ui.utils.webdriver.custom_wait import CustomWait
-
-# pylint: disable=broad-except
 
 
 class HtmlElement(WebElement):
@@ -24,20 +21,3 @@ class HtmlElement(WebElement):
             "style",
             "border: 2px solid red; border-style: dashed;",
         )
-
-    def click_with_javascript(self):
-        """Click the element with Javascript"""
-        try:
-            self.parent.execute_script("arguments[0].click();", self)
-        except Exception:
-            self.click()
-
-    def move_to(self):
-        """Hover over the element"""
-        action = ActionChains(self.parent)
-        action.move_to_element(self)
-        action.perform()
-
-    @property
-    def value(self) -> str:
-        return self.get_attribute("value")

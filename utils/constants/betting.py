@@ -15,10 +15,3 @@ ODDS_BUTTON_LABELS = {
     Selection.DRAW: "X",
     Selection.AWAY: "2",
 }
-
-# Selection names shown to the user ("Match Winner: Home")
-SELECTION_NAMES = {
-    Selection.HOME: "Home",
-    Selection.DRAW: "Draw",
-    Selection.AWAY: "Away",
-}

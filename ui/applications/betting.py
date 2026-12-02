@@ -13,7 +13,3 @@ class Betting(BaseApp):
     @property
     def base_url(self) -> str:
         return self.env.base_url
-
-    @property
-    def home_page(self) -> MainPage:
-        return self.main_page

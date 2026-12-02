@@ -25,9 +25,6 @@ class BaseAPI(ABC):
     def raw(self):
         """Should be used for negative test cases (e.g. verifying expected errors)"""
 
-    def check_is_authenticated(self):
-        assert bool(self._auth), "Authentication header is not set!"
-
     def authenticate_user(self, credentials: UserCredentials):
         """All further requests will be sent in the context of the user"""
         self._auth = UserIdAuth(credentials)

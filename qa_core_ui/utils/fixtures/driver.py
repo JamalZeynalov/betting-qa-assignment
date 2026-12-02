@@ -1,3 +1,5 @@
+from typing import Generator
+
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
@@ -5,13 +7,11 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 from qa_core.environment_variables_setup import HEADLESS
 
-WINDOW_SIZE = "1440,900"
-
 
 def get_driver() -> WebDriver:
     """Start local Chrome. The matching chromedriver is resolved by Selenium Manager"""
     options = ChromeOptions()
-    options.add_argument(f"--window-size={WINDOW_SIZE}")
+    options.add_argument("--window-size=1440,900")
     if HEADLESS:
         options.add_argument("--headless=new")
 
@@ -19,7 +19,7 @@ def get_driver() -> WebDriver:
 
 
 @pytest.fixture
-def driver() -> WebDriver:
+def driver() -> Generator[WebDriver, None, None]:
     local_driver = get_driver()
 
     yield local_driver

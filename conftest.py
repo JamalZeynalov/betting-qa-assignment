@@ -7,5 +7,6 @@ pytest_plugins = [
     "qa_core_ui.utils.fixtures.hooks",
     "utils.fixtures.applications",
     "utils.fixtures.balance_fixtures",
+    "utils.fixtures.test_data_fixtures",
     "utils.fixtures.api_coverage_fixtures",
 ]

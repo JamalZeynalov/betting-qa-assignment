@@ -1,10 +1,10 @@
 from abc import ABCMeta, abstractmethod
 from typing import Type, TypeVar
 
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.remote.webdriver import WebDriver
 
-from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT, SHORT_TIMEOUT
+from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT
 from qa_core.helpers.ui.string_formatters import camelcase_name_to_words
 from qa_core_ui.ui.elements.html_element import HtmlElement
 from qa_core_ui.utils.webdriver.custom_wait import CustomWait
@@ -35,19 +35,8 @@ class BasePage(metaclass=ABCMeta):
     def url(self) -> str:
         return f"{self.__base_url}{self.path}"
 
-    @property
-    def is_current_page(self) -> bool:
-        return self.url == self._driver.current_url
-
     def open_url(self, url: str):
         self._driver.get(url)
-
-    def open(self):
-        self.open_url(self.url)
-        assert self.is_current_page, (
-            f"Current page is not '{self}' "
-            f"but actual URL is '{self._driver.current_url}'"
-        )
 
     def _find_html_element(
         self,
@@ -86,22 +75,14 @@ class BasePage(metaclass=ABCMeta):
 
         return element
 
-    def _wait_element_to_disappear(
-        self, xpath: str, timeout: int = DEFAULT_TIMEOUT, verbose_name: str = None
-    ):
-        self._wait.wait_for_element_not_visible(xpath, timeout, verbose_name)
-
     def _is_html_element_displayed(
         self,
         xpath: str,
-        timeout: int = SHORT_TIMEOUT,
+        timeout: int = 0,
     ) -> bool:
         try:
             self._wait.wait_until_visible(xpath, timeout)
-        except NoSuchElementException:
+        except (NoSuchElementException, TimeoutException):
             return False
 
         return True
-
-    def get_current_url(self) -> str:
-        return self._driver.current_url

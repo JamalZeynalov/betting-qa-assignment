@@ -1,9 +1,7 @@
 from abc import ABCMeta
-from typing import List, Type, TypeVar
+from typing import Type, TypeVar
 
-from selenium.common.exceptions import NoSuchElementException
-
-from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT, SHORT_TIMEOUT
+from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT
 from qa_core_ui.ui.elements.html_element import HtmlElement
 
 # pylint: disable=too-many-arguments
@@ -30,6 +28,10 @@ class BaseBlock(HtmlElement, metaclass=ABCMeta):
         The search is scoped to the block:
         - "//..." locators are appended to the full XPATH of the block;
         - "./..." locators are searched relative to the block WebElement.
+
+        The full XPATH is searched from the page root, not from the block WebElement,
+        so the lookup does not fail with StaleElementReferenceException
+        when the block is re-rendered after it was found.
 
         :param xpath:
             Locator value (e.g. "//input[@type='text']")
@@ -66,52 +68,3 @@ class BaseBlock(HtmlElement, metaclass=ABCMeta):
         element._full_xpath = element_full_xpath
 
         return element
-
-    def _find_html_elements(
-        self,
-        xpath: str,
-        timeout: int = DEFAULT_TIMEOUT,
-        element_class: Type[ElementType] = HtmlElement,
-        highlight: bool = True,
-        visible: bool = True,
-    ) -> List[ElementType]:
-        if xpath.startswith("./"):
-            element_full_xpath = xpath
-            root = self
-        else:
-            element_full_xpath = self._full_xpath + xpath
-            root = None
-
-        web_elements = self._wait.find_elements(
-            element_full_xpath, timeout, visible=visible, root=root
-        )
-
-        # noinspection PyCallingNonCallable
-        elements = [element_class(x) for x in web_elements]
-
-        if highlight:
-            _ = [x.highlight() for x in elements]
-
-        return elements
-
-    def _wait_element_to_disappear(
-        self,
-        xpath: str,
-        timeout: int = DEFAULT_TIMEOUT,
-        verbose_name: str = None,
-    ):
-        self._wait.wait_for_element_not_visible(
-            self._full_xpath + xpath, timeout, verbose_name
-        )
-
-    def _is_html_element_displayed(
-        self,
-        xpath: str,
-        timeout: int = SHORT_TIMEOUT,
-    ) -> bool:
-        try:
-            self._find_html_element(xpath, timeout, highlight=False)
-        except NoSuchElementException:
-            return False
-
-        return True

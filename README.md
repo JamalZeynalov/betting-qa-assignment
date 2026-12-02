@@ -63,9 +63,11 @@ utils/          project fixtures, constants, Swagger coverage
 steps/                               tests/
 ├── api/                             ├── api/
 │   ├── auth_steps.py                │   └── test_post_place_bet.py
-│   ├── matches_steps.py             └── ui/
-│   ├── place_bet_steps.py               └── test_place_bet.py
-│   └── place_bet_verification_steps.py
+│   ├── balance_steps.py             └── ui/
+│   ├── balance_verification_steps.py    └── test_place_bet.py
+│   ├── common_verification_steps.py
+│   ├── matches_steps.py
+│   └── place_bet_steps.py
 └── ui/
     ├── auth_steps.py
     ├── place_bet_steps.py
@@ -77,7 +79,7 @@ There is one application under test, so there is no per-application level in `st
 - Tests call only BDD steps (`given_*`, `when_*`, `then_*`).
 - Steps work with the application, pages and blocks (UI) or with the API client (API).
 - Pages are created by the application class only; blocks and elements are page/block properties.
-- Locators live in the most specific page/block as `_<name>_xpath` class attributes.
+- Locators live in the most specific page/block: inline when used once, `_<name>_locator` attributes when reused.
 
 ### Fixtures
 | Fixture | Scope | Purpose |
@@ -87,6 +89,8 @@ There is one application under test, so there is no per-application level in `st
 | `matches` | module | match catalog (read-only) |
 | `betting_api` | function | API client; a user is authenticated in a `given` step |
 | `default_user_balance_reset` | function | restores the user balance before a test that spends money |
+| `random_selection` | function | random bet selection (Home, Draw or Away) |
+| `random_stake` | function | random whole-euro stake within the limits (1 to 100) |
 | `driver` | function | fresh Chrome per test |
 | `betting_app` | function | application object (entry point to pages) |
 
@@ -108,9 +112,10 @@ Read-only tests (e.g. the match catalog) need neither.
 ## Tests
 | Test | Layer | Why automated |
 |---|---|---|
-| `tests/ui/test_place_bet.py::test_user_places_single_bet_on_upcoming_match` | UI E2E | The core revenue journey and the only flow that crosses odds selection, the bet slip, placement, the receipt and the balance. One then step with soft checks reports every wrong receipt value at once. |
-| `tests/api/test_post_place_bet.py::test_place_bet_rejects_not_allowed_stake` | API | Stake validation is a money rule that must hold on the backend. The UI blocks these values, so only an API test can prove the backend rejects them. Rejected bets spend no money, so the test is cheap and stable. |
+| `tests/ui/test_place_bet.py::test_user_places_single_bet_on_upcoming_match` | UI E2E | The core revenue journey and the only flow that crosses odds selection, the bet slip, placement, the receipt and the balance. The selection and the stake are random and the odds are read from the selected button, so the receipt is compared with the bet the user actually placed. The receipt then step fails fast if the receipt is not shown; every receipt value is a separate soft check, so one run reports every wrong value. |
+| `tests/api/test_post_place_bet.py::test_user_tries_to_place_bet_with_not_allowed_stake` | API | Stake validation is a money rule that must hold on the backend. The UI blocks these values, so only an API test can prove the backend rejects them. Rejected bets spend no money, so the test is cheap and stable. |
 
 Both tests are expected to fail on the current build because of real defects (see [Test Execution and Bug Reports](docs/TEST_EXECUTION.md)):
-- UI: wrong payout, team order and missing selection in the receipt, stale header balance (BUG-04 to BUG-07).
+- UI: wrong payout and team order in the receipt, stale header balance (BUG-04, BUG-05, BUG-07).
+  The missing selection in the receipt (BUG-06) is a manual finding: the receipt has no selection element to automate.
 - API: a negative stake is accepted (BUG-09).
