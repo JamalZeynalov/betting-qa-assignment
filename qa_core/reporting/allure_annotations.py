@@ -1,6 +1,7 @@
-import allure
+from contextlib import suppress
 
-# ----   Base decorators ----
+import allure
+from pytest_check import check_log
 
 """Base decorators. Can be used like:
 
@@ -30,7 +31,6 @@ def then(title):
     return step(title, "Then")
 
 
-# ---- To be used as decorators for steps functions (instead of @allure.step ) ----
 """To be used as decorators for steps functions (instead of @allure.step ).
 Step title placeholders are positional only: "{0}", "{1.home_team}" etc.
 
@@ -71,11 +71,34 @@ def decor_when(title):
     return actual_decorator
 
 
+class SoftCheckFailures(AssertionError):
+    """Raised by decor_then to mark an Allure step as failed after failed soft checks.
+
+    pytest-check soft checks (check.equal, check.is_in, ...) don't raise, so Allure would show
+    the step as passed. decor_then raises this error inside the step and suppresses it right away:
+    - it is a separate type, so only this error is suppressed, while real errors of the step
+      (e.g. a hard assert_that) still fail the test;
+    - it inherits AssertionError, because Allure marks a step as "failed" only for
+      AssertionError ("broken" for other exceptions).
+    """
+
+
 def decor_then(title):
+    """Soft check failures (pytest-check) inside the step mark the Allure step as failed.
+    The test still continues: pytest-check has already recorded the failures.
+    See SoftCheckFailures.
+    """
+
     def actual_decorator(func):
         def wrapper(*args, **kwargs):
-            with then(title.format(*args)):
+            failures_before = len(check_log.get_failures())
+            return_value = None
+
+            with suppress(SoftCheckFailures), then(title.format(*args)):
                 return_value = func(*args, **kwargs)
+                step_failures = check_log.get_failures()[failures_before:]
+                if step_failures:
+                    raise SoftCheckFailures("\n".join(step_failures))
 
             return return_value
 
@@ -84,7 +107,6 @@ def decor_then(title):
     return actual_decorator
 
 
-# ---- Only to create informative allure step in the report ----
 """Use when you don't need to perform actions but want to see an additional allure step.
 
 Example:
@@ -97,7 +119,6 @@ def empty_step(title):
         ...
 
 
-# ------------------- Label annotations ----------
 def application(app_name):
     return allure.label("application", app_name)
 

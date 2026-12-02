@@ -10,6 +10,15 @@ from qa_core.reporting.allure_helpers import (
 )
 
 
+def _get_response_body(response: Response) -> dict:
+    try:
+        return response.json()
+    except JSONDecodeError as decode_error:
+        raise ValueError(
+            f"Cannot extract JSON from API response: {response.content}"
+        ) from decode_error
+
+
 @decor_then("API response has status code '{1}'")
 def then_api_response_has_status_code(response: Response, expected_code: int):
     try:
@@ -37,17 +46,23 @@ def then_api_response_error_node_has_expected_message(
         response: API response.
         expected_message: The error message expected in the 'error' node.
     """
-    try:
-        response_body = response.json()
-    except JSONDecodeError as decode_error:
-        raise ValueError(
-            f"Cannot extract JSON from API response: {response.content}"
-        ) from decode_error
-
-    actual_error_message = response_body.get("error")
+    actual_error_message = _get_response_body(response).get("error")
     assert_that(
         actual_error_message,
         equal_to(expected_message),
         f"Response 'error' node expected to be '{expected_message}', "
         f"but was actually '{actual_error_message}'",
+    )
+
+
+@decor_then("API Response has error message: '{1}'")
+def then_api_response_has_expected_error_message(
+    response: Response, expected_message: str
+):
+    actual_message = _get_response_body(response).get("message")
+    assert_that(
+        actual_message,
+        equal_to(expected_message),
+        f"Response error message expected to be '{expected_message}', "
+        f"but was actually '{actual_message}'",
     )

@@ -10,8 +10,6 @@ from qa_core.api.resources import Resources
 from qa_core.environment import Environment
 from qa_core.helpers.common.wait_time import HTTP_REQUEST_TIMEOUT_SEC
 
-# pylint: disable=too-many-arguments
-
 
 class BaseMicroserviceApiMethods(BaseApiMethods):
     """Parent class containing common code for all "*API" classes.

@@ -42,7 +42,8 @@ Stack: Python 3.11+, Selenium WebDriver, pytest, `requests`, Allure, pytest-chec
   The reset response may differ from the persisted balance.
 - A test that places a bet or checks the balance (UI or API) uses the `<user>_balance_reset` fixture
   and is marked `@pytest.mark.xdist_group("spending")`. Read-only tests need neither.
-- Never hardcode match ids: the catalog changes over time. Pick matches from the `matches` fixture.
+- Never hardcode match ids: the catalog changes over time. API tests pick matches from the
+  `matches` fixture; UI tests pick the first upcoming match shown on the page.
 
 ## Before you finish
 ```bash

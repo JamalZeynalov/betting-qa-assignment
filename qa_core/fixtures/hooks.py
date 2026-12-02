@@ -26,7 +26,6 @@ def __split_xdist_group_by_user(item):
     original_xdist_group = item.own_markers[marker_index].args[0]
     new_xdist_group = f"{original_xdist_group}_{user_fixtures[0]}"
 
-    # Replace the original xdist_group marker with the new one
     item.own_markers[marker_index] = pytest.mark.xdist_group(new_xdist_group).mark
 
     # Rewrite node id to make parallelized tests run in different groups

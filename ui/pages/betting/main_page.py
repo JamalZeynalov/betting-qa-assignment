@@ -37,9 +37,12 @@ class MainPage(BasePage):
             self._bet_receipt_modal_locator, element_class=BetReceiptModalBlock
         )
 
-    def get_match_card(self, match_id: str) -> MatchCardBlock:
+    @property
+    def first_upcoming_match_card(self) -> MatchCardBlock:
         return self._find_html_element(
-            f"//div[@id='match-card-{match_id}']", element_class=MatchCardBlock
+            "//div[starts-with(@id, 'match-card-')]"
+            "[.//span[@class='badge' and text()='UPCOMING']]",
+            element_class=MatchCardBlock,
         )
 
     def wait_for_bet_result(self, timeout: int = LONG_TIMEOUT):

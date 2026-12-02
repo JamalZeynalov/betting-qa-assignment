@@ -7,15 +7,11 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    # pylint: disable=unused-argument
     """Add attachments to Allure report for unsuccessful UI test"""
-
-    # Add test layer label to all tests
     is_ui_test = "driver" in item.fixturenames
     item.own_markers.append(allure.label("layer", "UI" if is_ui_test else "API"))
     outcome = yield
 
-    # Add attachments to all unsuccessful UI tests
     rep = outcome.get_result()
     browser: WebDriver = getattr(item, "funcargs", {}).get("driver")
 

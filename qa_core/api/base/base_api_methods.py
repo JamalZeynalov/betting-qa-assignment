@@ -14,7 +14,6 @@ from qa_core.reporting.allure_helpers import (
 def _log_unsuccessful_request(response: requests.Response) -> None:
     """Log unsuccessful request to Allure report"""
     if not response.ok:
-        # attach request and response:
         attach_json_to_allure(response.request.body, "request_body")
         attach_text_to_allure(response.text, "response_body")
 

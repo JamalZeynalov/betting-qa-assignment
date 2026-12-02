@@ -4,8 +4,6 @@ from typing import Type, TypeVar
 from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT
 from qa_core_ui.ui.elements.html_element import HtmlElement
 
-# pylint: disable=too-many-arguments
-
 ElementType = TypeVar("ElementType", bound=HtmlElement)
 
 
@@ -25,9 +23,8 @@ class BaseBlock(HtmlElement, metaclass=ABCMeta):
     ) -> ElementType:
         """Find element or a block by XPATH and cast it to specified class
 
-        The search is scoped to the block:
-        - "//..." locators are appended to the full XPATH of the block;
-        - "./..." locators are searched relative to the block WebElement.
+        The search is scoped to the block: the locator is appended to the full XPATH
+        of the block ("./..." and ".//..." work the same as "/..." and "//...").
 
         The full XPATH is searched from the page root, not from the block WebElement,
         so the lookup does not fail with StaleElementReferenceException
@@ -48,15 +45,11 @@ class BaseBlock(HtmlElement, metaclass=ABCMeta):
 
         :return: the found HtmlElement (or simple element) object
         """
-        if xpath.startswith("./"):
-            element_full_xpath = xpath
-            root = self
-        else:
-            element_full_xpath = self._full_xpath + xpath
-            root = None  # search from the page root by the full XPATH
+        relative_xpath = xpath[1:] if xpath.startswith("./") else xpath
+        element_full_xpath = self._full_xpath + relative_xpath
 
         web_element = self._wait.find_element(
-            element_full_xpath, timeout, visible=visible, root=root
+            element_full_xpath, timeout, visible=visible
         )
 
         # noinspection PyCallingNonCallable

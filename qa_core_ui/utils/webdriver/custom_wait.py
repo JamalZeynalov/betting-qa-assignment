@@ -12,17 +12,12 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT, POLL_FREQUENCY
 
-SearchRoot = Union[WebDriver, WebElement]
-
 
 class CustomWait:
     """Explicit waits for elements located by XPATH.
 
     Required for Selenium: unlike Playwright, Selenium does not auto-wait for elements,
     so every element lookup of the framework goes through these waits.
-
-    The search root is the whole page (driver) by default,
-    or a parent WebElement for relative ("./...") locators.
     """
 
     def __init__(self, driver: WebDriver):
@@ -41,13 +36,11 @@ class CustomWait:
         xpath: str,
         timeout: int = DEFAULT_TIMEOUT,
         visible: bool = True,
-        root: SearchRoot = None,
     ) -> WebElement:
         """Get element after waiting for it to be present (and visible if required) and enabled"""
-        search_root = root if root is not None else self.driver
 
-        def element_is_ready(_) -> Union[WebElement, bool]:
-            element = search_root.find_element(By.XPATH, xpath)
+        def element_is_ready(driver: WebDriver) -> Union[WebElement, bool]:
+            element = driver.find_element(By.XPATH, xpath)
             is_ready = (element.is_displayed() or not visible) and element.is_enabled()
             return element if is_ready else False
 
@@ -62,3 +55,20 @@ class CustomWait:
     def wait_until_visible(self, xpath: str, timeout: int = DEFAULT_TIMEOUT):
         """Wait until an element or a first element from elements list is visible"""
         self.find_element(xpath, timeout, visible=True)
+
+    def wait_for_text(self, xpath: str, text: str, timeout: int = DEFAULT_TIMEOUT):
+        """Wait until the text of an element (trimmed) equals the text.
+        Raises AssertionError on timeout, so it works as a soft check in @check.check_func steps.
+        """
+
+        def text_is_equal(driver: WebDriver) -> bool:
+            return driver.find_element(By.XPATH, xpath).text.strip() == text
+
+        try:
+            self._wait(timeout).until(text_is_equal)
+        except TimeoutException as e:
+            actual_text = self.driver.find_element(By.XPATH, xpath).text.strip()
+            raise AssertionError(
+                f"Element text '{actual_text}' is not equal to '{text}' "
+                f"after {timeout} seconds. Locator:\n{xpath}"
+            ) from e

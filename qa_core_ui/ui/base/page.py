@@ -9,8 +9,6 @@ from qa_core.helpers.ui.string_formatters import camelcase_name_to_words
 from qa_core_ui.ui.elements.html_element import HtmlElement
 from qa_core_ui.utils.webdriver.custom_wait import CustomWait
 
-# pylint: disable=too-many-arguments
-
 ElementType = TypeVar("ElementType", bound=HtmlElement)
 
 
@@ -71,7 +69,7 @@ class BasePage(metaclass=ABCMeta):
         if highlight:
             element.highlight()
 
-        element._full_xpath += xpath
+        element._full_xpath = xpath
 
         return element
 

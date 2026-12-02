@@ -1,4 +1,3 @@
-# pylint: disable=broad-except
 from loguru import logger
 from swagger_coverage_py.reporter import CoverageReporter
 

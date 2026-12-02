@@ -9,7 +9,6 @@ class Selection(StrEnum):
     AWAY = "AWAY"
 
 
-# Labels of the odds buttons on a match card
 ODDS_BUTTON_LABELS = {
     Selection.HOME: "1",
     Selection.DRAW: "X",

@@ -2,6 +2,7 @@
 .env
 allure-results/
 allure-report/
+allure-results-report*/
 __pycache__/
 .pytest_cache/
 .ruff_cache/

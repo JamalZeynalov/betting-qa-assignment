@@ -3,13 +3,13 @@ from datetime import datetime, timedelta
 from typing import List, Union
 
 import pytest_check as check
-from hamcrest import assert_that, equal_to
+from hamcrest import assert_that
 
 from qa_core.api_models.betting.balance import BalanceResponse
-from qa_core.api_models.betting.matches import MatchResponse
-from qa_core.helpers.ui.string_converters import format_money, money_to_float
+from qa_core.helpers.ui.string_converters import format_money
 from qa_core.reporting.allure_annotations import decor_then
 from ui.applications.betting import Betting
+from ui.blocks.betting.match_card_block import MatchCardBlock
 
 
 def _get_recent_placement_labels(minutes: int) -> List[str]:
@@ -24,7 +24,7 @@ def _get_recent_placement_labels(minutes: int) -> List[str]:
 @decor_then("Bet receipt matches the placed bet")
 def then_bet_receipt_matches_placed_bet(
     app: Betting,
-    match: MatchResponse,
+    match_card: MatchCardBlock,
     stake: Union[int, float],
     odds: float,
 ):
@@ -40,7 +40,9 @@ def then_bet_receipt_matches_placed_bet(
         f"Bet receipt Bet ID '{bet_id}' doesn't match '#B-<5 digits>'",
     )
     check.equal(
-        receipt.match.text, f"{match.homeTeam} vs {match.awayTeam}", "Bet receipt match"
+        receipt.match.text,
+        f"{match_card.home_team.text} vs {match_card.away_team.text}",
+        "Bet receipt match",
     )
     check.equal(receipt.stake.text, format_money(stake), "Bet receipt stake")
     check.equal(receipt.odds.text, f"{odds:.2f}", "Bet receipt odds")
@@ -61,10 +63,6 @@ def then_bet_receipt_matches_placed_bet(
 def then_header_balance_is_reduced_by_stake(
     app: Betting, initial_balance: BalanceResponse, stake: Union[int, float]
 ):
-    expected_balance = round(initial_balance.balance - stake, 2)
-    actual_balance = money_to_float(app.main_page.header.balance.text)
-    assert_that(
-        actual_balance,
-        equal_to(expected_balance),
-        f"Header balance {actual_balance} doesn't match expected {expected_balance}",
+    app.main_page.header.balance.wait_for_text(
+        f"Balance: {format_money(round(initial_balance.balance - stake, 2))}"
     )

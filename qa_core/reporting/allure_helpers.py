@@ -14,15 +14,12 @@ def attach_json_to_allure(
     file_name: str,
 ):
     try:
-        # Handle bytes objects (like request.body)
         if isinstance(json_content, bytes):
             try:
                 decoded_content = json_content.decode("utf-8")
                 json_content = json.loads(decoded_content) if decoded_content else {}
             except (UnicodeDecodeError, json.JSONDecodeError):
                 json_content = json_content.decode("utf-8", errors="replace")
-
-        # Handle string objects that might be JSON
         elif isinstance(json_content, str):
             try:
                 json_content = json.loads(json_content)

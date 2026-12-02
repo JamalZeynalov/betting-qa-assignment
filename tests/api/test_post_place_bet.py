@@ -8,6 +8,7 @@ from steps.api.balance_steps import when_user_gets_balance
 from steps.api.balance_verification_steps import then_user_balance_is_unchanged
 from steps.api.common_verification_steps import (
     then_api_response_error_node_has_expected_message,
+    then_api_response_has_expected_error_message,
     then_api_response_has_status_code,
 )
 from steps.api.matches_steps import given_first_upcoming_match
@@ -25,13 +26,30 @@ from utils.constants.betting import Selection
 @endpoint(BETTING_API_RESOURCES.place_bet)
 @automated_by("Jamal Zeinalov")
 @pytest.mark.parametrize(
-    "stake,expected_error",
+    "stake,expected_error,expected_message",
     [
-        pytest.param(-10, "invalid_stake_min", id="negative"),
-        pytest.param(0, "invalid_stake_min", id="zero"),
-        pytest.param(0.99, "invalid_stake_min", id="below_minimum"),
-        pytest.param(100.01, "invalid_stake_max", id="above_maximum"),
-        pytest.param(1.001, "invalid_stake_precision", id="too_many_decimals"),
+        pytest.param(
+            -10, "invalid_stake_min", "Stake must be at least 1.00.", id="negative"
+        ),
+        pytest.param(0, "invalid_stake_min", "Stake must be at least 1.00.", id="zero"),
+        pytest.param(
+            0.99,
+            "invalid_stake_min",
+            "Stake must be at least 1.00.",
+            id="below_minimum",
+        ),
+        pytest.param(
+            100.01,
+            "invalid_stake_max",
+            "Stake must be at most 100.00.",
+            id="above_maximum",
+        ),
+        pytest.param(
+            1.001,
+            "invalid_stake_precision",
+            "Stake can have up to 2 decimal places.",
+            id="too_many_decimals",
+        ),
     ],
 )
 @allure.description(
@@ -47,6 +65,7 @@ def test_user_tries_to_place_bet_with_not_allowed_stake(
     matches,
     stake,
     expected_error,
+    expected_message,
 ):
     given_user_is_authenticated_for_betting_api(betting_api, default_user)
     match = given_first_upcoming_match(matches)
@@ -56,4 +75,5 @@ def test_user_tries_to_place_bet_with_not_allowed_stake(
 
     then_api_response_has_status_code(response, 422)
     then_api_response_error_node_has_expected_message(response, expected_error)
+    then_api_response_has_expected_error_message(response, expected_message)
     then_user_balance_is_unchanged(balance, default_user_balance_reset)

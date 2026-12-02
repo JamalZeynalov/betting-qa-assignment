@@ -1,5 +1,6 @@
 from selenium.webdriver.remote.webelement import WebElement
 
+from qa_core.helpers.common.wait_time import SHORT_TIMEOUT
 from qa_core_ui.utils.webdriver.custom_wait import CustomWait
 
 
@@ -21,3 +22,10 @@ class HtmlElement(WebElement):
             "style",
             "border: 2px solid red; border-style: dashed;",
         )
+
+    def wait_for_text(self, text: str, timeout: int = SHORT_TIMEOUT):
+        """Wait until the element text (trimmed) equals the text (e.g. a value the app updates).
+        Raises AssertionError with the actual text if it doesn't match within the timeout.
+        The element is located again by its full XPATH, so a re-render doesn't break the wait.
+        """
+        self._wait.wait_for_text(self._full_xpath, text, timeout)

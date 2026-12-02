@@ -13,10 +13,10 @@ from qa_core.environment_variables_setup import HEADLESS
 def _attach_screenshot_on_soft_failure(driver: WebDriver) -> Callable[[str], None]:
     """Callback for pytest-check: attach a screenshot to Allure on every failed soft check"""
 
-    def attach_screenshot(message: str):
+    def attach_screenshot(_message: str):
         allure.attach(
             driver.get_screenshot_as_png(),
-            name=message.splitlines()[0][:100],
+            name="soft_assertion_screenshot",
             attachment_type=allure.attachment_type.PNG,
         )
 
