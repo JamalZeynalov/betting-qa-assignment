@@ -1,6 +1,6 @@
 from selenium.webdriver.remote.webelement import WebElement
 
-from qa_core.helpers.common.wait_time import SHORT_TIMEOUT
+from qa_core_ui.constants.timeouts import SHORT_TIMEOUT
 from qa_core_ui.utils.webdriver.custom_wait import CustomWait
 
 

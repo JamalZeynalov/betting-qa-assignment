@@ -7,8 +7,8 @@ from swagger_coverage_py.listener import CoverageListener
 
 from qa_core.api.base.base_api_methods import BaseApiMethods
 from qa_core.api.resources import Resources
+from qa_core.constants.timeouts import HTTP_REQUEST_TIMEOUT_SEC
 from qa_core.environment import Environment
-from qa_core.helpers.common.wait_time import HTTP_REQUEST_TIMEOUT_SEC
 
 
 class BaseMicroserviceApiMethods(BaseApiMethods):

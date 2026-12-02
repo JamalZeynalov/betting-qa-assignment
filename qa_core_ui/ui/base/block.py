@@ -1,7 +1,7 @@
 from abc import ABCMeta
 from typing import Type, TypeVar
 
-from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT
+from qa_core_ui.constants.timeouts import DEFAULT_TIMEOUT
 from qa_core_ui.ui.elements.html_element import HtmlElement
 
 ElementType = TypeVar("ElementType", bound=HtmlElement)

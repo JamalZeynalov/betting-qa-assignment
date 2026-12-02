@@ -10,7 +10,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import WebDriverWait
 
-from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT, POLL_FREQUENCY
+from qa_core_ui.constants.timeouts import DEFAULT_TIMEOUT
 
 
 class CustomWait:
@@ -20,6 +20,8 @@ class CustomWait:
     so every element lookup of the framework goes through these waits.
     """
 
+    _poll_frequency = 0.5  # seconds
+
     def __init__(self, driver: WebDriver):
         self.driver = driver
 
@@ -27,7 +29,7 @@ class CustomWait:
         return WebDriverWait(
             self.driver,
             timeout,
-            poll_frequency=POLL_FREQUENCY,
+            poll_frequency=self._poll_frequency,
             ignored_exceptions=(NoSuchElementException, StaleElementReferenceException),
         )
 

@@ -1,5 +1,5 @@
-from qa_core.helpers.common.wait_time import LONG_TIMEOUT, SHORT_TIMEOUT
 from qa_core.users import UserCredentials
+from qa_core_ui.constants.timeouts import LONG_TIMEOUT, SHORT_TIMEOUT
 from qa_core_ui.ui.base.page import BasePage
 from ui.blocks.betting.bet_receipt_modal_block import BetReceiptModalBlock
 from ui.blocks.betting.bet_slip_block import BetSlipBlock

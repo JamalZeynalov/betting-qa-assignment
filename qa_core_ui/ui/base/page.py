@@ -4,8 +4,8 @@ from typing import Type, TypeVar
 from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.remote.webdriver import WebDriver
 
-from qa_core.helpers.common.wait_time import DEFAULT_TIMEOUT
 from qa_core.helpers.ui.string_formatters import camelcase_name_to_words
+from qa_core_ui.constants.timeouts import DEFAULT_TIMEOUT
 from qa_core_ui.ui.elements.html_element import HtmlElement
 from qa_core_ui.utils.webdriver.custom_wait import CustomWait
 
